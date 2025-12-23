@@ -17,6 +17,9 @@ const projectDropdownContainer = document.getElementById('projectsDropdown');
 const toggleInviteButton = document.getElementById('toggleInviteForm');
 const inviteForm = document.getElementById('inviteForm');
 const emailInput = inviteForm.querySelector('input[type="email"]');
+const foryouButton = document.getElementById('foryou-menu');
+
+let forYouChartInstance = null;
 
 function toggleSidebar(action = 'toggle') {
   if (action === 'toggle') {
@@ -197,6 +200,20 @@ function addEventListenersSidebar() {
     inviteForm.classList.add('hidden');
     emailInput.value = '';
   });
+
+  foryouButton.addEventListener('click', () => {
+    showForYouView();
+  });
+}
+
+function showForYouView() {
+  // hide kanban board
+  document.querySelector('.main').classList.add('hidden');
+
+  // show analytics
+  document.getElementById('forYouSection').classList.remove('hidden');
+
+  loadForYouAnalytics();
 }
 
 export function setupSidebar() {
@@ -204,3 +221,45 @@ export function setupSidebar() {
   updateUserList();
   addEventListenersSidebar();
 }
+
+// async function loadForYouAnalytics() {
+//   const projectId = CURRENT_PROJECT_ID; // you already have this
+
+//   const res = await fetch(`/api/analytics/for-you/${projectId}`, {
+//     headers: {
+//       Authorization: `Bearer ${localStorage.getItem("token")}`
+//     }
+//   });
+
+//   const data = await res.json();
+
+//   const labels = data.map(d => d.name);
+//   const values = data.map(d => d.count);
+//   const colors = data.map(d => d.color);
+
+//   const ctx = document.getElementById("forYouChart");
+
+//   if (forYouChartInstance) {
+//     forYouChartInstance.destroy();
+//   }
+
+//   forYouChartInstance = new Chart(ctx, {
+//     type: "doughnut",
+//     data: {
+//       labels,
+//       datasets: [{
+//         data: values,
+//         backgroundColor: colors,
+//         borderWidth: 1
+//       }]
+//     },
+//     options: {
+//       responsive: true,
+//       plugins: {
+//         legend: {
+//           position: "bottom"
+//         }
+//       }
+//     }
+//   });
+// }
